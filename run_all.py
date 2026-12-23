@@ -76,6 +76,7 @@ def main(argv=None):
     t0 = time.time()
     vis_dir = RESULTS / "vision"
     pool = None
+    csvs = sorted(vis_dir.glob("*_scores.csv"))
     have_images = (VISA_ROOT / "split_csv" / "1cls.csv").exists()
     if args.reuse_vision and (vis_dir / "metrics.json").exists():
         print("[run_all] reusing results/vision", flush=True)
@@ -83,8 +84,9 @@ def main(argv=None):
         from mesq.vision import run as vision_run
         vision_run.run(vis_dir)
     else:
-        print(f"[run_all] VisA not found under {VISA_ROOT}; vision step skipped (simulated detector used)", flush=True)
-    csvs = sorted(vis_dir.glob("*_scores.csv"))
+        source = "committed per-image scores" if csvs else "simulated detector"
+        print(f"[run_all] VisA not found under {VISA_ROOT}; vision step skipped ({source} used)", flush=True)
+    csvs = sorted(vis_dir.glob("*_scores.csv"))   # again: the vision step may just have written them
     if csvs:
         from mesq.link import image_pool
         pool = image_pool([pd.read_csv(p) for p in csvs])

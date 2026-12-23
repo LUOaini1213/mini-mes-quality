@@ -1,7 +1,8 @@
 """Image-dataset access for the visual-inspection part.
 
 Real images are NOT stored in this repository. By default the code reads VisA (Amazon, CC BY 4.0) from
-data/visa/raw inside the repository (git-ignored; override with MESQ_VISA_ROOT) and uses the official one-class split file split_csv/1cls.csv.
+data/visa/raw inside the repository (git-ignored; override with MESQ_VISA_ROOT) and uses the official one-class
+split file split_csv/1cls.csv.
 An MVTec-AD-style folder (category/train/good, category/test/<type>, category/ground_truth/<type>/*_mask.png) is
 also supported through load_mvtec_style(), so MVTec AD can be dropped in once it has been obtained from MVTec.
 See DATA_SOURCES.md.
